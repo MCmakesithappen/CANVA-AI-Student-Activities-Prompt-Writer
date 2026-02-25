@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCTIES 2026 Canva AI Student Activities Prompt Writer</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #e6f2ff, #f9fcff);
+        margin: 0;
+        padding: 30px;
+    }
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    h1 {
+        text-align: center;
+        color: #0b3d91;
+        margin-bottom: 5px;
+    }
+    .subtitle {
+        text-align: center;
+        margin-bottom: 10px;
+        color: #444;
+        font-size: 15px;
+    }
+    .branding {
+        text-align: center;
+        font-size: 13px;
+        color: #777;
+        margin-bottom: 25px;
+    }
+    .section-title {
+        margin-top: 25px;
+        font-weight: bold;
+        color: #0b3d91;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 5px;
+    }
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 18px;
+    }
+    input, textarea, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    textarea { resize: vertical; }
+
+    .checkbox-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+    }
+
+    .checkbox-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 18px;
+        border-radius: 12px;
+        border: 2px solid #d9e6f7;
+        background-color: #f8fbff;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        font-weight: 500;
+    }
+
+    .checkbox-item:hover {
+        border-color: #0b3d91;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(11,61,145,0.15);
+    }
+
+    .checkbox-item input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .checkbox-item.selected {
+        border-color: #0b3d91;
+        background-color: #e6f0ff;
+        box-shadow: 0 6px 18px rgba(11,61,145,0.2);
+    }
+
+    .checkbox-item.disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    .button-row {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    button {
+        padding: 12px 20px;
+        background-color: #0b3d91;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        flex: 1;
+        min-width: 160px;
+    }
+    button:hover { background-color: #072c66; }
+
+    .secondary-btn {
+        background-color: #6c757d;
+    }
+    .secondary-btn:hover {
+        background-color: #565e64;
+    }
+
+    #output {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: #f1f6fb;
+        border-radius: 8px;
+        white-space: pre-wrap;
+        font-size: 14px;
+        border: 1px solid #d0e3f5;
+        max-height: 450px;
+        overflow-y: auto;
+    }
+
+    .footer-note {
+        margin-top: 25px;
+        font-size: 12px;
+        color: #666;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>NCTIES 2026 Canva AI Student Activities Prompt Writer</h1>
+    <div class="subtitle">Use Canva AI to Generate Standards-Aligned Student Activities</div>
+    <div class="branding">NCTIES 2026 Conference Edition | North Carolina Educators</div>
+
+    <div class="section-title">Standards Information</div>
+
+    <label>Grade Level:</label>
+    <select id="grade">
+        <option value="6th Grade" selected>6th Grade</option>
+        <option value="K–2">K–2</option>
+        <option value="3rd Grade">3rd Grade</option>
+        <option value="4th Grade">4th Grade</option>
+        <option value="5th Grade">5th Grade</option>
+        <option value="7th Grade">7th Grade</option>
+        <option value="8th Grade">8th Grade</option>
+        <option value="9–12">9–12</option>
+    </select>
+
+    <label>NC Standard Code:</label>
+    <input type="text" id="standardCode" placeholder="Example: 6.H.2.1">
+
+    <label>Standard Description:</label>
+    <textarea id="standardDesc" rows="3" placeholder="Paste full standard description here."></textarea>
+
+    <div class="section-title">Activity Design Options</div>
+
+    <label>Topic Focus:</label>
+    <input type="text" id="topic" placeholder="Example: Ancient Civilizations">
+
+    <label>Number of Activities to Generate (Max 3):</label>
+    <select id="activityCount">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+    </select>
+
+    <label>Depth of Knowledge (DOK) Level:</label>
+    <select id="dokLevel">
+        <option value="DOK 1 – Recall & Reproduction">DOK 1 – Recall & Reproduction</option>
+        <option value="DOK 2 – Skills & Concepts">DOK 2 – Skills & Concepts</option>
+        <option value="DOK 3 – Strategic Thinking" selected>DOK 3 – Strategic Thinking</option>
+        <option value="DOK 4 – Extended Thinking">DOK 4 – Extended Thinking</option>
+    </select>
+
+    <label>Select Activity Types Canva Should Create:</label>
+    <div id="selectionCounter" style="margin-top:8px;font-size:13px;color:#555;">0 of 3 selected</div>
+    <div class="checkbox-grid">
+        <div class="checkbox-item"><input type="checkbox" value="Worksheet" class="activityType"> Worksheet</div>
+        <div class="checkbox-item"><input type="checkbox" value="Interactive Quiz" class="activityType"> Interactive Quiz</div>
+        <div class="checkbox-item"><input type="checkbox" value="Matching Activity" class="activityType"> Matching Activity</div>
+        <div class="checkbox-item"><input type="checkbox" value="Timeline Activity" class="activityType"> Timeline</div>
+        <div class="checkbox-item"><input type="checkbox" value="Map-Based Activity" class="activityType"> Map Activity</div>
+        <div class="checkbox-item"><input type="checkbox" value="Primary Source Analysis" class="activityType"> Primary Source Analysis</div>
+        <div class="checkbox-item"><input type="checkbox" value="Infographic" class="activityType"> Infographic</div>
+        <div class="checkbox-item"><input type="checkbox" value="Slide Presentation Activity" class="activityType"> Slide-Based Activity</div>
+    </div>
+
+    <div class="button-row">
+        <button onclick="generatePrompt()">Generate Canva AI Prompt</button>
+        <button class="secondary-btn" onclick="copyPrompt()">Copy to Clipboard</button>
+        <button class="secondary-btn" onclick="resetForm()">Reset Form</button>
+    </div>
+
+    <div id="output"></div>
+
+    <div class="footer-note">
+        Copy and paste this prompt directly into Canva AI (Magic Write or Magic Design).
+    </div>
+</div>
+
+<script>
+const MAX_SELECTIONS = 3;
+
+const activityCards = document.querySelectorAll('.checkbox-item');
+const counterDisplay = document.getElementById('selectionCounter');
+
+function updateSelectionUI() {
+    const checkedBoxes = document.querySelectorAll('.activityType:checked');
+    const count = checkedBoxes.length;
+
+    counterDisplay.textContent = `${count} of ${MAX_SELECTIONS} selected`;
+
+    if (count >= MAX_SELECTIONS) {
+        activityCards.forEach(card => {
+            const checkbox = card.querySelector('input');
+            if (!checkbox.checked) {
+                card.classList.add('disabled');
+            }
+        });
+    } else {
+        activityCards.forEach(card => {
+            card.classList.remove('disabled');
+        });
+    }
+}
+
+activityCards.forEach(card => {
+    const checkbox = card.querySelector('input');
+
+    checkbox.addEventListener('change', function() {
+        const currentlyChecked = document.querySelectorAll('.activityType:checked').length;
+        if (currentlyChecked > MAX_SELECTIONS) {
+            this.checked = false;
+            return;
+        }
+        card.classList.toggle('selected', this.checked);
+        updateSelectionUI();
+    });
+
+    card.addEventListener('click', function(e) {
+        if (card.classList.contains('disabled')) return;
+        if (e.target.tagName !== 'INPUT') {
+            checkbox.click();
+        }
+    });
+});
+
+function generatePrompt() {
+    const grade = document.getElementById("grade").value;
+    const standardCode = document.getElementById("standardCode").value;
+    const standardDesc = document.getElementById("standardDesc").value;
+    const topic = document.getElementById("topic").value;
+    const activityCount = document.getElementById("activityCount").value;
+    const dokLevel = document.getElementById("dokLevel").value;
+
+    const selectedActivities = Array.from(document.querySelectorAll('.activityType:checked'))
+        .map(el => el.value)
+        .join(', ');
+
+    if (!selectedActivities) {
+        alert("Please select at least one activity type.");
+        return;
+    }
+
+    const prompt = `You are designing classroom materials using Canva AI.
+
+Create ${activityCount} standards-aligned student activities for:
+
+Grade Level: ${grade}
+NC Standard: ${standardCode}
+Standard Description: ${standardDesc}
+Topic: ${topic}
+
+Activity Types to Include:
+${selectedActivities}
+
+IMPORTANT:
+• Adjust reading level, vocabulary, and depth of analysis to match ${grade}.
+• Design activities at ${dokLevel}.
+• Activities must reflect the cognitive rigor of ${dokLevel}.
+• Activities must be student-ready and classroom appropriate.
+• Include clear student directions.
+• Include all questions/tasks.
+• Provide a complete teacher answer key.
+• Ensure alignment to the exact language of the standard.
+
+For EACH activity, structure the output as follows:
+
+Activity Title:
+Activity Type:
+Student Directions:
+Activity Content (questions/tasks/prompts):
+Teacher Answer Key:
+
+Design these so they can be directly turned into Canva worksheets, slide decks, quizzes, or interactive classroom materials.
+Avoid vague tasks. Ensure clarity and instructional rigor.`;
+
+    document.getElementById("output").textContent = prompt;
+}
+
+function copyPrompt() {
+    const output = document.getElementById("output").textContent;
+    if (!output) {
+        alert("Generate a prompt first!");
+        return;
+    }
+
+    const tempTextArea = document.createElement("textarea");
+    tempTextArea.value = output;
+    document.body.appendChild(tempTextArea);
+    tempTextArea.select();
+    tempTextArea.setSelectionRange(0, 99999);
+
+    try {
+        document.execCommand("copy");
+        alert("Prompt copied to clipboard!");
+    } catch (err) {
+        alert("Copy failed. Please manually highlight and copy.");
+    }
+
+    document.body.removeChild(tempTextArea);
+}
+
+function resetForm() {
+    document.getElementById("grade").value = "6th Grade";
+    document.getElementById("standardCode").value = "";
+    document.getElementById("standardDesc").value = "";
+    document.getElementById("topic").value = "";
+    document.getElementById("activityCount").value = "3";
+    document.getElementById("dokLevel").value = "DOK 3 – Strategic Thinking";
+
+    document.querySelectorAll('.activityType').forEach(cb => {
+        cb.checked = false;
+        cb.closest('.checkbox-item').classList.remove('selected');
+        cb.closest('.checkbox-item').classList.remove('disabled');
+    });
+
+    updateSelectionUI();
+    document.getElementById("output").textContent = "";
+}
+
+// Initialize counter on load
+updateSelectionUI();
+</script>
+
+</body>
+</html>
